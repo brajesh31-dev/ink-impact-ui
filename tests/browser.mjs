@@ -13,7 +13,7 @@ try{
   await p.waitForFunction(()=>['ii-pressure-type','ii-snap-clack','ii-sweep-type','ii-beat-stack'].every(t=>customElements.get(t)));
   assert.equal(await p.locator('.card').count(),4);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  const pressure=p.locator('ii-pressure-type'),input=pressure.getByRole('slider');
+  const pressure=p.locator('#demo ii-pressure-type'),input=pressure.getByRole('slider');
   const initial=await pressure.locator('.word').evaluate(e=>e.style.getPropertyValue('--compression'));
   await input.focus();await input.press('End');assert.equal(await pressure.evaluate(e=>e.value),100);
   assert.notEqual(await pressure.locator('.word').evaluate(e=>e.style.getPropertyValue('--compression')),initial);
@@ -40,7 +40,7 @@ try{
    const host=p.locator(tag);
    await host.evaluate((el,x)=>el[x.property]=x.value,{property,value});
    assert.equal(await host.evaluate((el,prop)=>el[prop],property),value);
-   assert.ok(urls.every(u=>u.endsWith('isolation')||u.endsWith('/components/'+slug+'.js')));
+   assert.ok(urls.every(u=>u.endsWith('isolation')||u.endsWith('/components/'+slug+'.js')||u.endsWith('/favicon.ico')));
    assert.deepEqual(errors,[]);await p.close();console.log('PASS isolated single module '+slug);
  }
 }finally{await browser?.close();server.kill()}
