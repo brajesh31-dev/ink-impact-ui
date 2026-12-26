@@ -10,8 +10,8 @@ try{
   const p=await browser.newPage({viewport:{width,height:900},reducedMotion});
   const errors=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.url()));
   await p.goto('http://127.0.0.1:8779/');
-  await p.waitForFunction(()=>['ii-pressure-type','ii-snap-clack','ii-sweep-type','ii-beat-stack'].every(t=>customElements.get(t)));
-  assert.equal(await p.locator('.card').count(),4);
+  await p.waitForFunction(()=>['ii-pressure-type','ii-snap-clack','ii-sweep-type','ii-beat-stack','ii-stamp-confirm','ii-imprint-pick'].every(t=>customElements.get(t)));
+  assert.equal(await p.locator('.card').count(),6);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const pressure=p.locator('#demo ii-pressure-type'),input=pressure.getByRole('slider');
   const initial=await pressure.locator('.word').evaluate(e=>e.style.getPropertyValue('--compression'));
@@ -24,22 +24,25 @@ try{
   const sweep=p.locator('ii-sweep-type');await sweep.getByRole('radio',{name:'CENTER'}).focus();await sweep.getByRole('radio',{name:'CENTER'}).press('ArrowRight');
   assert.equal(await sweep.evaluate(e=>e.value),'right');assert.equal(await sweep.locator('.scene').evaluate(e=>e.style.getPropertyValue('--left')),'70%');
   const stack=p.locator('ii-beat-stack');await stack.getByRole('button',{name:'Add beat'}).click();assert.equal(await stack.evaluate(e=>e.value),3);assert.equal(await stack.locator('.beat.active').count(),3);
-  assert.deepEqual(await p.locator('#demo').evaluate(f=>[...new FormData(f)]),[['pressure','95'],['relay','on'],['alignment','right'],['beats','3']]);
-  await p.locator('button[type=reset]').click();assert.deepEqual(await p.locator('#demo').evaluate(f=>[...new FormData(f)]),[['pressure','50'],['relay','off'],['alignment','center'],['beats','2']]);
-  await p.evaluate(()=>{document.querySelector('ii-pressure-type').disabled=true;document.querySelector('ii-snap-clack').disabled=true;document.querySelector('ii-sweep-type').disabled=true;document.querySelector('ii-beat-stack').disabled=true});assert.deepEqual(await p.locator('#demo').evaluate(f=>[...new FormData(f)]),[]);
-  await p.locator('#search').fill('range');assert.equal(await p.locator('.card:visible').count(),1);await p.locator('#search').fill('not-a-control');assert.equal(await p.locator('.card:visible').count(),0);await p.locator('#search').fill('');assert.equal(await p.locator('.card:visible').count(),4);
+  const stamp=p.locator('ii-stamp-confirm'),hold=stamp.getByRole('button',{name:'Hold to confirm'});await hold.focus();await p.keyboard.down('Space');await p.waitForTimeout(130);await p.keyboard.up('Space');assert.equal(await stamp.evaluate(e=>e.confirmed),false);assert.equal(await stamp.locator('.folio').evaluate(e=>e.style.getPropertyValue('--progress')),'0');
+  await hold.focus();await p.keyboard.down('Space');await p.waitForTimeout(710);await p.keyboard.up('Space');assert.equal(await stamp.evaluate(e=>e.confirmed),true);assert.equal(await stamp.locator('.stamp').getAttribute('data-ok'),'true');assert.equal(await stamp.locator('.folio').evaluate(e=>e.style.getPropertyValue('--progress')),'1');assert.equal(await stamp.locator('.fill-rect').getAttribute('height'),'156');
+  const imprint=p.locator('ii-imprint-pick');await imprint.getByRole('checkbox',{name:'TAK'}).check();assert.deepEqual(await imprint.evaluate(e=>e.value),['tick','tack']);assert.equal(await imprint.locator('input:checked').count(),2);
+  assert.deepEqual(await p.locator('#demo').evaluate(f=>[...new FormData(f)]),[['pressure','95'],['relay','on'],['alignment','right'],['beats','3'],['confirmation','confirmed'],['impressions','tick'],['impressions','tack']]);
+  await p.locator('button[type=reset]').click();assert.deepEqual(await p.locator('#demo').evaluate(f=>[...new FormData(f)]),[['pressure','50'],['relay','off'],['alignment','center'],['beats','2'],['confirmation','pending'],['impressions','tick']]);
+  await p.evaluate(()=>{document.querySelector('ii-pressure-type').disabled=true;document.querySelector('ii-snap-clack').disabled=true;document.querySelector('ii-sweep-type').disabled=true;document.querySelector('ii-beat-stack').disabled=true;document.querySelector('ii-stamp-confirm').disabled=true;document.querySelector('ii-imprint-pick').disabled=true});assert.deepEqual(await p.locator('#demo').evaluate(f=>[...new FormData(f)]),[]);
+  await p.locator('#search').fill('range');assert.equal(await p.locator('.card:visible').count(),1);await p.locator('#search').fill('not-a-control');assert.equal(await p.locator('.card:visible').count(),0);await p.locator('#search').fill('');assert.equal(await p.locator('.card:visible').count(),6);
   assert.deepEqual(errors,[]);assert.ok(requests.every(x=>x.startsWith('http://127.0.0.1:8779/')||x.startsWith('data:')));
   await p.evaluate(()=>{const other=document.createElement('ii-pressure-type');other.id='independent';other.value=12;document.body.append(other)});
   assert.equal(await p.locator('#independent').evaluate(e=>e.value),12);assert.equal(await pressure.evaluate(e=>e.value),50);
   await p.close();console.log('PASS ink states, form reset/disabled, keyboard, responsive and search at '+width+'px');
  }
- for(const [slug,tag,property,value] of [['pressure-type','ii-pressure-type','value',30],['snap-clack','ii-snap-clack','checked',true],['sweep-type','ii-sweep-type','value','left'],['beat-stack','ii-beat-stack','value',4]]){
+ for(const [slug,tag,property,value] of [['pressure-type','ii-pressure-type','value',30],['snap-clack','ii-snap-clack','checked',true],['sweep-type','ii-sweep-type','value','left'],['beat-stack','ii-beat-stack','value',4],['stamp-confirm','ii-stamp-confirm','confirmed',true],['imprint-pick','ii-imprint-pick','value',['tock']]]){
    const p=await browser.newPage();const urls=[],errors=[];p.on('request',r=>urls.push(r.url()));p.on('pageerror',e=>errors.push(e.message));
    await p.route('http://127.0.0.1:8779/isolation',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><script type="module" src="/components/'+slug+'.js"></script><'+tag+'></'+tag+'>'}));
    await p.goto('http://127.0.0.1:8779/isolation');await p.waitForFunction(t=>!!customElements.get(t),tag);
    const host=p.locator(tag);
    await host.evaluate((el,x)=>el[x.property]=x.value,{property,value});
-   assert.equal(await host.evaluate((el,prop)=>el[prop],property),value);
+   assert.deepEqual(await host.evaluate((el,prop)=>el[prop],property),value);
    assert.ok(urls.every(u=>u.endsWith('isolation')||u.endsWith('/components/'+slug+'.js')||u.endsWith('/favicon.ico')));
    assert.deepEqual(errors,[]);await p.close();console.log('PASS isolated single module '+slug);
  }
