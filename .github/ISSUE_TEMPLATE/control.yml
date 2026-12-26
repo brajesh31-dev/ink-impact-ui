@@ -1,0 +1,26 @@
+name: Control proposal or defect
+description: Report a functional control issue, or propose a distinct control.
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Control name
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: Actual operation and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproduction, browser and interaction evidence
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Requirements
+      options:
+        - label: No third-party runtime dependencies or borrowed artwork.
+        - label: Impact lettering corresponds to actual value/state and has native keyboard semantics.
