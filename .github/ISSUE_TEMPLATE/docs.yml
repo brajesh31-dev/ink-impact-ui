@@ -1,0 +1,27 @@
+name: Documentation or integration defect
+description: Report incorrect API guidance, local source imports or broken guide/demo links.
+title: "Docs: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Guide or README section and exact path
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Existing incorrect or missing detail
+      description: Quote a small relevant claim or identify the broken reference and the actual source behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Corrected behavior or proposed integration clarification
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Optional one-module reproduction or verification details
