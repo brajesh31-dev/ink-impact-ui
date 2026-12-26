@@ -1,0 +1,42 @@
+name: Documentation integrity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - '*.md'
+      - 'docs/**'
+      - 'catalog.json'
+      - 'components/**'
+      - 'examples/**'
+      - 'types/**'
+      - 'tests/docs.mjs'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths:
+      - 'README.md'
+      - '*.md'
+      - 'docs/**'
+      - 'catalog.json'
+      - 'components/**'
+      - 'examples/**'
+      - 'types/**'
+      - 'tests/docs.mjs'
+      - '.github/workflows/docs.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ink-impact-docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify-docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source and catalog correspondence
+        run: node tests/static.mjs
+      - name: Check documentation references and anchors
+        run: node tests/docs.mjs
