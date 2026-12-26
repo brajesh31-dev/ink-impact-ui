@@ -65,6 +65,16 @@
       "types": "./types/ink-rating.d.ts",
       "import": "./components/ink-rating.js",
       "default": "./components/ink-rating.js"
+    },
+    "./ink-splitter": {
+      "types": "./types/ink-splitter.d.ts",
+      "import": "./components/ink-splitter.js",
+      "default": "./components/ink-splitter.js"
+    },
+    "./ink-vector-pad": {
+      "types": "./types/ink-vector-pad.d.ts",
+      "import": "./components/ink-vector-pad.js",
+      "default": "./components/ink-vector-pad.js"
     }
   },
   "files": [
