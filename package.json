@@ -1,1 +1,26 @@
-{"name":"@brajesh31-dev/ink-impact-ui","version":"0.1.0","private":true,"type":"module","description":"Dependency-free, one-module manga kinetic-letter UI controls.","license":"MIT","exports":{"./pressure-type":"./components/pressure-type.js","./snap-clack":"./components/snap-clack.js","./sweep-type":"./components/sweep-type.js","./beat-stack":"./components/beat-stack.js"},"files":["components/","README.md","LICENSE","catalog.json"],"scripts":{"test":"node tests/static.mjs","test:browser":"node tests/browser.mjs"}}
+{
+  "name": "@brajesh31-dev/ink-impact-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free, one-module manga kinetic-letter UI controls.",
+  "license": "MIT",
+  "exports": {
+    "./pressure-type": "./components/pressure-type.js",
+    "./snap-clack": "./components/snap-clack.js",
+    "./sweep-type": "./components/sweep-type.js",
+    "./beat-stack": "./components/beat-stack.js",
+    "./stamp-confirm": "./components/stamp-confirm.js",
+    "./imprint-pick": "./components/imprint-pick.js"
+  },
+  "files": [
+    "components/",
+    "README.md",
+    "LICENSE",
+    "catalog.json"
+  ],
+  "scripts": {
+    "test": "node tests/static.mjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}
