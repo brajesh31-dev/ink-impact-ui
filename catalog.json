@@ -97,6 +97,22 @@
       "kind": "fractional-rating",
       "demo": "examples/ink-rating.html",
       "types": "types/ink-rating.d.ts"
+    },
+    {
+      "name": "Ink Splitter",
+      "slug": "ink-splitter",
+      "tag": "ii-ink-splitter",
+      "kind": "split-layout",
+      "demo": "examples/ink-splitter.html",
+      "types": "types/ink-splitter.d.ts"
+    },
+    {
+      "name": "Ink Vector Pad",
+      "slug": "ink-vector-pad",
+      "tag": "ii-ink-vector-pad",
+      "kind": "two-axis-position",
+      "demo": "examples/ink-vector-pad.html",
+      "types": "types/ink-vector-pad.d.ts"
     }
   ]
 }
