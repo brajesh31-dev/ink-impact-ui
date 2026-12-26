@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">Ink Impact UI: illustrated kinetic-letter control collection</title><desc id="desc">An original cream paper, vermilion and black manga-inspired graphic studies cover with irregular hand-authored KRAK lettering, authentic state diagrams and ink textures.</desc>
+<defs>
+<pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="#281d14" opacity=".25"/><circle cx="8.5" cy="8" r=".65" fill="#281d14" opacity=".17"/></pattern>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V12" stroke="#281d14" opacity=".22" stroke-width="2"/></pattern>
+<g id="krak">
+<path d="M5 20 88 3 78 108 157 0 217 34 123 153 210 267 140 304 76 211 68 286 0 310Z"/>
+<path fill-rule="evenodd" d="M230 26 356 1 417 43 410 103 381 139 356 146 414 267 354 306 291 189 284 286 221 310ZM293 64 288 107 349 94 358 55Z"/>
+<path fill-rule="evenodd" d="M465 18 536 1 618 274 550 307 528 233 474 243 450 311 390 284 432 91ZM499 83 482 179 516 169Z"/>
+<path d="M628 20 710 3 701 108 778 0 839 34 744 153 831 267 765 304 698 211 690 286 622 310Z"/>
+</g>
+</defs>
+<rect width="1280" height="640" fill="#e9d7ac"/>
+<rect width="1280" height="640" fill="url(#dots)"/>
+<path d="M0 0H1280V31L0 49ZM0 605 1280 586V640H0Z" fill="#251a11"/>
+<path d="M18 68 1260 48 1260 580 18 594Z" fill="none" stroke="#251a11" stroke-width="5"/>
+<path d="M45 79 804 62 716 571 42 580Z" fill="#251a11"/>
+<g fill="#f1dfad" font-family="Georgia,serif">
+<text x="65" y="119" font-size="17" font-weight="700" letter-spacing="5">BRAJESH KUMAR · ORIGINAL CONTROL LABORATORY</text>
+<text x="67" y="225" font-weight="700" font-size="104" letter-spacing="-3">INK</text>
+<text x="66" y="315" font-weight="700" font-size="104" letter-spacing="-4" fill="#df4a34">IMPACT</text>
+<text x="70" y="362" font-size="27" font-weight="700" letter-spacing="1">THE LETTERING IS THE MECHANISM.</text>
+<text x="70" y="393" font-size="19">Native state, real form data, tactile visual choreography.</text>
+</g>
+<g transform="translate(96 434)">
+<path d="M0 0 176 -9 180 56 0 65Z" fill="#d5a457" stroke="#f1dfad" stroke-width="2"/><text x="18" y="20" font-family="monospace" font-size="14" fill="#281d14" font-weight="700">ONE FILE</text><text x="17" y="42" font-family="monospace" font-size="17" fill="#281d14" font-weight="700">PER CONTROL</text>
+<path d="M195 -5 380 -15 378 54 193 61Z" fill="#d44531" stroke="#f1dfad" stroke-width="2"/><text x="212" y="19" font-family="monospace" font-size="14" fill="#fff2d4" font-weight="700">ZERO</text><text x="212" y="42" font-family="monospace" font-size="17" fill="#fff2d4" font-weight="700">DEPENDENCIES</text>
+</g>
+<path d="M808 62 1258 52 1258 313 767 337Z" fill="#bf392b" stroke="#251a11" stroke-width="5"/>
+<path d="M808 62 1258 52 1258 313 767 337Z" fill="url(#hatch)"/>
+<g fill="#f1d5a0" opacity=".85"><path d="M816 79 905 147 887 157Z"/><path d="M1152 81 1110 148 1090 148Z"/><path d="M1251 130 1161 174 1159 158Z"/><path d="M796 242 901 218 891 235Z"/><path d="M1237 293 1140 251 1160 239Z"/></g>
+<g transform="translate(805 135) rotate(-8) scale(.49)"><use href="#krak" transform="translate(10 12)" fill="#26190e" stroke="#26190e" stroke-width="10" stroke-linejoin="round"/><use href="#krak" fill="#ffe081" stroke="#26190e" stroke-width="10" stroke-linejoin="round"/></g>
+<path d="M767 337 1258 313 1258 442 735 469Z" fill="#f0e2bd" stroke="#251a11" stroke-width="5"/>
+<g transform="translate(759 355)" fill="#251a11" font-family="monospace"><text x="6" y="15" font-size="13" font-weight="700" letter-spacing="3">MEASURE THE IMPACT · 0—100</text><path d="M1 29H451V56H1Z" fill="#d9bc7d" stroke="#251a11" stroke-width="3"/><path d="M1 29H301V56H1Z" fill="#b83226"/><path d="M0 68H451" stroke="#251a11" stroke-width="2" stroke-dasharray="2 8"/><text x="0" y="88" font-size="14">0</text><text x="280" y="89" font-size="17" font-weight="700" fill="#a62e24">67%</text><text x="421" y="88" font-size="14">100</text></g>
+<path d="M735 469 1258 442 1258 576 716 571Z" fill="#d5af6f" stroke="#251a11" stroke-width="5"/>
+<path d="M735 469 1258 442 1258 576 716 571Z" fill="url(#dots)"/>
+<g transform="translate(752 481)" font-family="monospace" font-weight="700">
+<g transform="rotate(-4)"><path d="M0 0 115 0 113 50 0 50Z" fill="#f2dfaa" stroke="#251a11" stroke-width="3"/><text x="13" y="20" font-size="12">INPUT</text><text x="13" y="36" font-size="14" fill="#b43726">STATE</text></g>
+<path d="M123 27H160" stroke="#251a11" stroke-width="5"/><path d="m160 18 14 9-14 9Z" fill="#251a11"/>
+<g transform="translate(184 -9) rotate(-3)"><path d="M0 0H116V50H0Z" fill="#b43726" stroke="#251a11" stroke-width="3"/><text x="12" y="20" font-size="12" fill="#f8e1af">LETTER</text><text x="12" y="36" font-size="14" fill="#f8e1af">MOTION</text></g>
+<path d="M309 17H346" stroke="#251a11" stroke-width="5"/><path d="m346 8 14 9-14 9Z" fill="#251a11"/>
+<g transform="translate(367 -17) rotate(-3)"><path d="M0 0H109V50H0Z" fill="#f2dfaa" stroke="#251a11" stroke-width="3"/><text x="12" y="20" font-size="12">FORM</text><text x="12" y="36" font-size="14" fill="#b43726">VALUE</text></g>
+</g>
+<text x="30" y="628" font-family="monospace" font-size="12" fill="#f1dfad" letter-spacing="2">INK IMPACT UI / ORIGINAL SVG VECTOR LETTERFORMS AND CODE-NATIVE INK TEXTURES / NO EXTERNAL ARTWORK</text>
+</svg>
