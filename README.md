@@ -1,6 +1,6 @@
 # Ink Impact UI
 
-Dependency-free manga-style controls whose **lettering is the mechanism**. Eight independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
+Dependency-free manga-style controls whose **lettering is the mechanism**. Ten independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
 
 [Live interactive gallery](https://brajesh31-dev.github.io/ink-impact-ui/) · [Catalog](catalog.json) · [Design notes](docs/design.md) · [Security](SECURITY.md)
 
@@ -16,6 +16,8 @@ Dependency-free manga-style controls whose **lettering is the mechanism**. Eight
 | Imprint Pick | multi-select checkboxes | TIK/TAK/TOK ink impressions stamp down independently | [JS](components/imprint-pick.js) |
 | Panel Order | ordered drag/keyboard list | BAP/ZING/POW glyph strips travel to actual reading positions | [JS](components/panel-order.js) |
 | Ink Typewriter | bounded validated text | TAK! carriage tracks real cursor while the ink meter follows text length | [JS](components/ink-typewriter.js) |
+| Ink Window | dual interval range | ZZIP glyph art stretches between constrained lower/upper bounds | [JS](components/ink-window.js) |
+| Ink Fold | disclosure panel | KRRK hinge lettering unfolds actual slotted content | [JS](components/ink-fold.js) |
 
 One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
 
@@ -52,9 +54,11 @@ import '@brajesh31-dev/ink-impact-ui/stamp-confirm';
 import '@brajesh31-dev/ink-impact-ui/imprint-pick';
 import '@brajesh31-dev/ink-impact-ui/panel-order';
 import '@brajesh31-dev/ink-impact-ui/ink-typewriter';
+import '@brajesh31-dev/ink-impact-ui/ink-window';
+import '@brajesh31-dev/ink-impact-ui/ink-fold';
 ```
 
-Each entry is standalone; importing all eight is shown only for reference. No package has been claimed as publicly published yet.
+Each entry is standalone; importing all ten is shown only for reference. No package has been claimed as publicly published yet.
 
 ## APIs
 
@@ -66,6 +70,8 @@ Each entry is standalone; importing all eight is shown only for reference. No pa
 - [Imprint Pick](docs/imprint-pick.md): multiple independent selections, repeated FormData values.
 - [Panel Order](docs/panel-order.md): permutation value, native move buttons and drag/drop.
 - [Ink Typewriter](docs/ink-typewriter.md): editable validated text, actual cursor and character count.
+- [Ink Window](docs/ink-window.md): true dual range, constrained bounds.
+- [Ink Fold](docs/ink-fold.md): native disclosure, actual inert/open content.
 
 ## Inclusion and accessibility
 
