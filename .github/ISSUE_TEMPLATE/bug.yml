@@ -1,0 +1,42 @@
+name: Functional defect
+description: Report a reproducible component, form or gallery behavior issue.
+title: "Bug: "
+body:
+  - type: input
+    id: control
+    attributes:
+      label: Exact component tag and standalone example
+      placeholder: ii-pressure-type, examples/pressure-type.html
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser/version, device and source/deploy commit if known
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal actual reproduction
+      description: Include pointer/keyboard actions, viewport and whether it reproduces in the isolated example.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs observed real value/state/FormData
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Console errors or useful verification evidence
+      description: Remove personal information and credentials; do not report sensitive vulnerabilities publicly.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Report hygiene
+      options:
+        - label: This report excludes private data or sensitive security details.
+          required: true
