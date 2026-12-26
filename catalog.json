@@ -37,6 +37,18 @@
       "slug": "imprint-pick",
       "tag": "ii-imprint-pick",
       "kind": "multi-select"
+    },
+    {
+      "name": "Panel Order",
+      "slug": "panel-order",
+      "tag": "ii-panel-order",
+      "kind": "reordering"
+    },
+    {
+      "name": "Ink Typewriter",
+      "slug": "ink-typewriter",
+      "tag": "ii-ink-typewriter",
+      "kind": "validated-text"
     }
   ]
 }
