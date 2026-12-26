@@ -10,6 +10,8 @@ import type { InkWindow, InkInterval } from '@brajesh31-dev/ink-impact-ui/ink-wi
 import type { InkFold } from '@brajesh31-dev/ink-impact-ui/ink-fold';
 import type { InkPagination, InkPaginationDetail } from '@brajesh31-dev/ink-impact-ui/ink-pagination';
 import type { InkRating } from '@brajesh31-dev/ink-impact-ui/ink-rating';
+import type { InkSplitter } from '@brajesh31-dev/ink-impact-ui/ink-splitter';
+import type { InkVectorPad, InkVector } from '@brajesh31-dev/ink-impact-ui/ink-vector-pad';
 
 const pressure: PressureType = document.createElement('ii-pressure-type');
 pressure.value = 42;
@@ -62,6 +64,13 @@ const event: InkPaginationDetail = {page: page.value,pages:page.pages};
 const rating: InkRating = document.createElement('ii-ink-rating');
 rating.value = 4.5;
 const score: number = rating.value;
+
+const splitter: InkSplitter = document.createElement('ii-ink-splitter');
+splitter.value = 60;
+const vector: InkVectorPad = document.createElement('ii-ink-vector-pad');
+vector.value = [12,88];
+const vectorValue: InkVector = vector.value;
+void [splitter,vectorValue];
 
 // Negative compile assertions: invalid assignments must not become accepted API.
 // @ts-expect-error pressure is not an object
