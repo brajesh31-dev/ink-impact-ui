@@ -1,1 +1,42 @@
-{"name":"Ink Impact UI","target":135,"components":[{"name":"Pressure Type","slug":"pressure-type","tag":"ii-pressure-type","kind":"range"},{"name":"Snap Clack","slug":"snap-clack","tag":"ii-snap-clack","kind":"switch"},{"name":"Sweep Type","slug":"sweep-type","tag":"ii-sweep-type","kind":"selection"},{"name":"Beat Stack","slug":"beat-stack","tag":"ii-beat-stack","kind":"stepper"}]}
+{
+  "name": "Ink Impact UI",
+  "target": 135,
+  "components": [
+    {
+      "name": "Pressure Type",
+      "slug": "pressure-type",
+      "tag": "ii-pressure-type",
+      "kind": "range"
+    },
+    {
+      "name": "Snap Clack",
+      "slug": "snap-clack",
+      "tag": "ii-snap-clack",
+      "kind": "switch"
+    },
+    {
+      "name": "Sweep Type",
+      "slug": "sweep-type",
+      "tag": "ii-sweep-type",
+      "kind": "selection"
+    },
+    {
+      "name": "Beat Stack",
+      "slug": "beat-stack",
+      "tag": "ii-beat-stack",
+      "kind": "stepper"
+    },
+    {
+      "name": "Stamp Confirm",
+      "slug": "stamp-confirm",
+      "tag": "ii-stamp-confirm",
+      "kind": "hold-confirmation"
+    },
+    {
+      "name": "Imprint Pick",
+      "slug": "imprint-pick",
+      "tag": "ii-imprint-pick",
+      "kind": "multi-select"
+    }
+  ]
+}
