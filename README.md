@@ -282,7 +282,7 @@ The [changelog](CHANGELOG.md) records verified existing milestones. No local dra
 
 ## Distribution and license
 
-The existing source is available through repository and standalone module links. Its private development manifest is intended for source integration and prevents accidental registry publication. Registry/archive preparation and publication status are separate from the verified Pages gallery. Public npm staging is deferred; no public registry package or release is claimed. The dedicated distribution status will be documented in the distribution guide when prepared.
+The existing source is available through repository and standalone module links. Its private development manifest prevents accidental registry publication. **Thirty npm archives (15 per scope) and 15 GitHub-compatible archives** passed independent offline verification for the 14 existing controls and umbrella. Actual npm submission is deferred until explicitly requested; GitHub publication remains held pending separate approval. Preparation and source availability are not evidence of a public registry version. See the [distribution guide](docs/DISTRIBUTION.md) and [durable staging inventory](docs/STAGING-INVENTORY.md) for exact source commit, archive digests, preparation commands and current publication status.
 
 The original software is licensed under [MIT](LICENSE). The original SVG cover and documentation artwork are separately identified as original project material in [artwork provenance](docs/artwork.md); they are not imported runtime assets. No third-party manga/anime art, remote images, external fonts or audio are included. The current gallery, source and examples remain available to developers through the existing links.
 
