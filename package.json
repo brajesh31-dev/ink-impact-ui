@@ -13,7 +13,9 @@
     "./stamp-confirm": "./components/stamp-confirm.js",
     "./imprint-pick": "./components/imprint-pick.js",
     "./panel-order": "./components/panel-order.js",
-    "./ink-typewriter": "./components/ink-typewriter.js"
+    "./ink-typewriter": "./components/ink-typewriter.js",
+    "./ink-window": "./components/ink-window.js",
+    "./ink-fold": "./components/ink-fold.js"
   },
   "files": [
     "components/",
