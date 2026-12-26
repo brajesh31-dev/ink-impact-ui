@@ -6,24 +6,73 @@
   "description": "Dependency-free, one-module manga kinetic-letter UI controls.",
   "license": "MIT",
   "exports": {
-    "./pressure-type": "./components/pressure-type.js",
-    "./snap-clack": "./components/snap-clack.js",
-    "./sweep-type": "./components/sweep-type.js",
-    "./beat-stack": "./components/beat-stack.js",
-    "./stamp-confirm": "./components/stamp-confirm.js",
-    "./imprint-pick": "./components/imprint-pick.js",
-    "./panel-order": "./components/panel-order.js",
-    "./ink-typewriter": "./components/ink-typewriter.js",
-    "./ink-window": "./components/ink-window.js",
-    "./ink-fold": "./components/ink-fold.js",
-    "./ink-pagination": "./components/ink-pagination.js",
-    "./ink-rating": "./components/ink-rating.js"
+    "./pressure-type": {
+      "types": "./types/pressure-type.d.ts",
+      "import": "./components/pressure-type.js",
+      "default": "./components/pressure-type.js"
+    },
+    "./snap-clack": {
+      "types": "./types/snap-clack.d.ts",
+      "import": "./components/snap-clack.js",
+      "default": "./components/snap-clack.js"
+    },
+    "./sweep-type": {
+      "types": "./types/sweep-type.d.ts",
+      "import": "./components/sweep-type.js",
+      "default": "./components/sweep-type.js"
+    },
+    "./beat-stack": {
+      "types": "./types/beat-stack.d.ts",
+      "import": "./components/beat-stack.js",
+      "default": "./components/beat-stack.js"
+    },
+    "./stamp-confirm": {
+      "types": "./types/stamp-confirm.d.ts",
+      "import": "./components/stamp-confirm.js",
+      "default": "./components/stamp-confirm.js"
+    },
+    "./imprint-pick": {
+      "types": "./types/imprint-pick.d.ts",
+      "import": "./components/imprint-pick.js",
+      "default": "./components/imprint-pick.js"
+    },
+    "./panel-order": {
+      "types": "./types/panel-order.d.ts",
+      "import": "./components/panel-order.js",
+      "default": "./components/panel-order.js"
+    },
+    "./ink-typewriter": {
+      "types": "./types/ink-typewriter.d.ts",
+      "import": "./components/ink-typewriter.js",
+      "default": "./components/ink-typewriter.js"
+    },
+    "./ink-window": {
+      "types": "./types/ink-window.d.ts",
+      "import": "./components/ink-window.js",
+      "default": "./components/ink-window.js"
+    },
+    "./ink-fold": {
+      "types": "./types/ink-fold.d.ts",
+      "import": "./components/ink-fold.js",
+      "default": "./components/ink-fold.js"
+    },
+    "./ink-pagination": {
+      "types": "./types/ink-pagination.d.ts",
+      "import": "./components/ink-pagination.js",
+      "default": "./components/ink-pagination.js"
+    },
+    "./ink-rating": {
+      "types": "./types/ink-rating.d.ts",
+      "import": "./components/ink-rating.js",
+      "default": "./components/ink-rating.js"
+    }
   },
   "files": [
     "components/",
     "README.md",
     "LICENSE",
-    "catalog.json"
+    "catalog.json",
+    "types/"
   ],
   "scripts": {
     "test": "node tests/static.mjs",
