@@ -1,2 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://brajesh31-dev.github.io/ink-impact-ui/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/pressure-type.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/snap-clack.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/sweep-type.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/beat-stack.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/stamp-confirm.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/imprint-pick.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/panel-order.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-typewriter.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-window.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-fold.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-pagination.html</loc></url>
+  <url><loc>https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-rating.html</loc></url>
+</urlset>
