@@ -1,0 +1,60 @@
+# Ink Impact UI
+
+Dependency-free manga-style controls whose **lettering is the mechanism**. Four independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
+
+[Live interactive gallery](https://brajesh31-dev.github.io/ink-impact-ui/) · [Catalog](catalog.json) · [Design notes](docs/design.md) · [Security](SECURITY.md)
+
+## Current controls
+
+| Control | Role | Typographic state | Module |
+|---|---|---|---|
+| Pressure Type | 0–100 range | GRRRM tightens between two ink jaws | [JS](components/pressure-type.js) |
+| Snap Clack | Boolean switch | CLACK! itself swings into the latch | [JS](components/snap-clack.js) |
+| Sweep Type | Three-way selection | SWISH! moves to the chosen column | [JS](components/sweep-type.js) |
+| Beat Stack | 0–5 stepper | Each THOOM! is one counted unit | [JS](components/beat-stack.js) |
+
+One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
+
+## Getting started
+
+Copy exactly one module file into your own application, then load it once:
+
+```html
+<script type="module" src="./pressure-type.js"></script>
+<form id="press">
+  <ii-pressure-type name="pressure" value="50"></ii-pressure-type>
+  <button type="reset">Reset</button>
+</form>
+```
+
+The component works without its gallery or sibling modules. A form can read the value using `new FormData(form)`. Programmatic property assignments are silent; user changes dispatch bubbling, composed input/change events with current state.
+
+## APIs
+
+- [Pressure Type](docs/pressure-type.md): `value`, bounded incremental buttons, native range.
+- [Snap Clack](docs/snap-clack.md): `checked`, switch, serialized on/off state.
+- [Sweep Type](docs/sweep-type.md): `value` of left, center or right, native radios.
+- [Beat Stack](docs/beat-stack.md): bounded integer `value`, native pushbuttons.
+
+## Inclusion and accessibility
+
+The visible type is not the only accessible description. Every stateful operation has native form semantics and a corresponding keyboard interaction. Reduced-motion preferences disable travel transitions while preserving final state, and disabled form controls do not contribute values. Each instance owns its independent state. Capture actual pointer and keyboard behavior in the browser before committing an expansion.
+
+## Verify locally
+
+```sh
+npm test
+python3 -m http.server 8080
+```
+
+The static test uses only Node built-ins; the browser test suite uses Playwright as a **test-only** tool, not a component runtime dependency. The GitHub Actions workflow installs a pinned browser test toolchain and verifies desktop and mobile interaction before publishing the Pages artifact.
+
+## Roadmap
+
+The target 135 is intentionally distinct from the number currently published. The collection grows only when each control introduces an actual UI operation and one self-contained source module. New controls must alter the typography's geometry or choreography with actual state, not simply rename a decorative animation.
+
+## Distribution
+
+This repository is currently a source project with a private development manifest to prevent accidental public registry publishing. Public code-only GitHub Packages and release archives will follow after verification.
+
+Original software is licensed under MIT; no external artwork is included. See [LICENSE](LICENSE), [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
