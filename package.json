@@ -15,7 +15,9 @@
     "./panel-order": "./components/panel-order.js",
     "./ink-typewriter": "./components/ink-typewriter.js",
     "./ink-window": "./components/ink-window.js",
-    "./ink-fold": "./components/ink-fold.js"
+    "./ink-fold": "./components/ink-fold.js",
+    "./ink-pagination": "./components/ink-pagination.js",
+    "./ink-rating": "./components/ink-rating.js"
   },
   "files": [
     "components/",
