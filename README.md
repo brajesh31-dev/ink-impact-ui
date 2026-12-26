@@ -1,6 +1,6 @@
 # Ink Impact UI
 
-Dependency-free manga-style controls whose **lettering is the mechanism**. Six independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
+Dependency-free manga-style controls whose **lettering is the mechanism**. Eight independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
 
 [Live interactive gallery](https://brajesh31-dev.github.io/ink-impact-ui/) · [Catalog](catalog.json) · [Design notes](docs/design.md) · [Security](SECURITY.md)
 
@@ -14,6 +14,8 @@ Dependency-free manga-style controls whose **lettering is the mechanism**. Six i
 | Beat Stack | 0–5 stepper | Each THOOM! is one counted unit | [JS](components/beat-stack.js) |
 | Stamp Confirm | timed confirmation | THUD hand lettering fills as the actual hold progresses | [JS](components/stamp-confirm.js) |
 | Imprint Pick | multi-select checkboxes | TIK/TAK/TOK ink impressions stamp down independently | [JS](components/imprint-pick.js) |
+| Panel Order | ordered drag/keyboard list | BAP/ZING/POW glyph strips travel to actual reading positions | [JS](components/panel-order.js) |
+| Ink Typewriter | bounded validated text | TAK! carriage tracks real cursor while the ink meter follows text length | [JS](components/ink-typewriter.js) |
 
 One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
 
@@ -31,6 +33,29 @@ Copy exactly one module file into your own application, then load it once:
 
 The component works without its gallery or sibling modules. A form can read the value using `new FormData(form)`. Programmatic property assignments are silent; user changes dispatch bubbling, composed input/change events with current state.
 
+### Local package integration (development)
+
+From your application directory, install a locally checked-out source copy without publishing or contacting a registry:
+
+```sh
+npm install --offline /absolute/path/to/ink-impact-ui
+```
+
+A bundler can then resolve exactly the component entry you use:
+
+```js
+import '@brajesh31-dev/ink-impact-ui/pressure-type';
+import '@brajesh31-dev/ink-impact-ui/snap-clack';
+import '@brajesh31-dev/ink-impact-ui/sweep-type';
+import '@brajesh31-dev/ink-impact-ui/beat-stack';
+import '@brajesh31-dev/ink-impact-ui/stamp-confirm';
+import '@brajesh31-dev/ink-impact-ui/imprint-pick';
+import '@brajesh31-dev/ink-impact-ui/panel-order';
+import '@brajesh31-dev/ink-impact-ui/ink-typewriter';
+```
+
+Each entry is standalone; importing all eight is shown only for reference. No package has been claimed as publicly published yet.
+
 ## APIs
 
 - [Pressure Type](docs/pressure-type.md): `value`, bounded incremental buttons, native range.
@@ -39,6 +64,8 @@ The component works without its gallery or sibling modules. A form can read the 
 - [Beat Stack](docs/beat-stack.md): bounded integer `value`, native pushbuttons.
 - [Stamp Confirm](docs/stamp-confirm.md): `confirmed`, bounded hold `duration`, cancel and clear.
 - [Imprint Pick](docs/imprint-pick.md): multiple independent selections, repeated FormData values.
+- [Panel Order](docs/panel-order.md): permutation value, native move buttons and drag/drop.
+- [Ink Typewriter](docs/ink-typewriter.md): editable validated text, actual cursor and character count.
 
 ## Inclusion and accessibility
 
