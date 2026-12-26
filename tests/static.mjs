@@ -4,8 +4,8 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 const catalog=JSON.parse(fs.readFileSync('catalog.json','utf8'));
 assert.equal(catalog.target,135);
-assert.equal(catalog.components.length,12);
-assert.equal(new Set(catalog.components.map(x=>x.tag)).size,12);
+assert.equal(catalog.components.length,14);
+assert.equal(new Set(catalog.components.map(x=>x.tag)).size,14);
 const html=fs.readFileSync('index.html','utf8');
 const manifest=JSON.parse(fs.readFileSync('package.json','utf8'));
 for(const x of catalog.components){
@@ -30,4 +30,4 @@ for(const x of catalog.components){
  assert.equal(spawnSync(process.execPath,['--check',file]).status,0)
 }
 assert.equal(Object.keys(JSON.parse(fs.readFileSync('package.json')).exports).length,catalog.components.length)
-console.log('PASS 12 self-contained syntax, source independence, form, reduced motion, examples, declaration exports, gallery and catalog contracts; target 135')
+console.log('PASS 14 self-contained syntax, source independence, form, reduced motion, examples, declaration exports, gallery and catalog contracts; target 135')
