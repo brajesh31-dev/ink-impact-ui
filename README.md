@@ -1,8 +1,21 @@
 # Ink Impact UI
 
-Dependency-free manga-style controls whose **lettering is the mechanism**. Twelve independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
+![Original Ink Impact editorial control study](docs/cover.svg)
+
+Dependency-free manga-style controls whose **lettering is the mechanism**. Fourteen independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
 
 [Live interactive gallery](https://brajesh31-dev.github.io/ink-impact-ui/) · [Catalog](catalog.json) · [Design notes](docs/design.md) · [Security](SECURITY.md)
+
+## Contents
+
+- [Current controls](#current-controls)
+- [Standalone gallery routes](#standalone-gallery-routes)
+- [Getting started](#getting-started)
+- [APIs](#apis)
+- [Inclusion and accessibility](#inclusion-and-accessibility)
+- [Verify locally](#verify-locally)
+- [Roadmap](#roadmap)
+- [Distribution](#distribution)
 
 ## Current controls
 
@@ -20,6 +33,8 @@ Dependency-free manga-style controls whose **lettering is the mechanism**. Twelv
 | Ink Fold | disclosure panel | KRRK hinge lettering unfolds actual slotted content | [JS](components/ink-fold.js) |
 | Ink Pagination | page navigation and numeric jump | FWIP traverses the selected book position | [JS](components/ink-pagination.js) |
 | Ink Rating | half-step committed rating with preview | KIRA moves and mask geometry fills true star fractions | [JS](components/ink-rating.js) |
+| Ink Splitter | actual two-pane content sizing | SKREE is the keyboard/pointer divider that changes real layout | [JS](components/ink-splitter.js) |
+| Ink Vector Pad | two-dimensional coordinate state | ZAP moves with actual X and Y values | [JS](components/ink-vector-pad.js) |
 
 One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each also has an optional individual standalone example, usage guide and TypeScript declaration; none is required at runtime. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
 
@@ -39,6 +54,9 @@ Each standalone route imports only its own JavaScript module and lets you inspec
 - [Ink Fold](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-fold.html) · [Types](types/ink-fold.d.ts) · [Module](components/ink-fold.js)
 - [Ink Pagination](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-pagination.html) · [Types](types/ink-pagination.d.ts) · [Module](components/ink-pagination.js)
 - [Ink Rating](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-rating.html) · [Types](types/ink-rating.d.ts) · [Module](components/ink-rating.js)
+
+- [Ink Splitter](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-splitter.html) · [Types](types/ink-splitter.d.ts) · [Module](components/ink-splitter.js)
+- [Ink Vector Pad](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-vector-pad.html) · [Types](types/ink-vector-pad.d.ts) · [Module](components/ink-vector-pad.js)
 
 ## Getting started
 
@@ -77,9 +95,11 @@ import '@brajesh31-dev/ink-impact-ui/ink-window';
 import '@brajesh31-dev/ink-impact-ui/ink-fold';
 import '@brajesh31-dev/ink-impact-ui/ink-pagination';
 import '@brajesh31-dev/ink-impact-ui/ink-rating';
+import '@brajesh31-dev/ink-impact-ui/ink-splitter';
+import '@brajesh31-dev/ink-impact-ui/ink-vector-pad';
 ```
 
-Each entry is standalone; importing all twelve is shown only for reference. No package has been claimed as publicly published yet.
+Each entry is standalone; importing all fourteen is shown only for reference. No package has been claimed as publicly published yet.
 
 ## APIs
 
@@ -95,6 +115,8 @@ Each entry is standalone; importing all twelve is shown only for reference. No p
 - [Ink Fold](docs/ink-fold.md): native disclosure, actual inert/open content.
 - [Ink Pagination](docs/ink-pagination.md): first/previous/next/last, numeric jump, page event.
 - [Ink Rating](docs/ink-rating.md): fractional rating, non-committing hover preview and native slider.
+- [Ink Splitter](docs/ink-splitter.md): actual slotted pane sizing and keyboard/pointer separator.
+- [Ink Vector Pad](docs/ink-vector-pad.md): exact two-axis coordinate state, pointer and keyboard.
 
 ## Inclusion and accessibility
 
@@ -117,4 +139,4 @@ The target 135 is intentionally distinct from the number currently published. Th
 
 This repository is currently a source project with a private development manifest to prevent accidental public registry publishing. Public code-only GitHub Packages and release archives will follow after verification.
 
-Original software is licensed under MIT; no external artwork is included. See [LICENSE](LICENSE), [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
+Original software is licensed under MIT; no external artwork is included. The original authored SVG cover is a documentation asset; see [Artwork provenance](docs/artwork.md). See [LICENSE](LICENSE), [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
