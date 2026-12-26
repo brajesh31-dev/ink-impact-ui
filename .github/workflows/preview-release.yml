@@ -1,75 +1,90 @@
-name: Publish verified original-code preview
+name: Publish verified Ink Impact code-only previews
 on:
   workflow_dispatch:
     inputs:
       expected_sha:
-        description: Exact main commit with a successful Pages workflow
         required: true
         type: string
+        description: Exact verified main commit SHA
 permissions:
   contents: read
-  actions: read
 concurrency:
-  group: ink-impact-preview
+  group: ink-impact-code-only-publish
   cancel-in-progress: false
 jobs:
-  gate:
+  inventory:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      slugs: ${{ steps.inventory.outputs.slugs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Require exact verified main
+      - name: Require successful Pages and staging archive verification for exact main
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
-          test "$GITHUB_REF" = refs/heads/main
-          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-          gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --commit "$EXPECTED_SHA" --json conclusion,status --limit 30 --jq 'any(.[]; .status == "completed" and .conclusion == "success")' | grep -x true
-          node tests/static.mjs
-      - name: Build and verify original code-only archive
+          for workflow in pages.yml npm-staging-ready.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$EXPECTED_SHA&status=completed&per_page=20" | jq -e --arg sha "$EXPECTED_SHA" 'any(.workflow_runs[]; .head_sha==$sha and .conclusion=="success")'
+          done
+      - id: inventory
         run: |
-          mkdir -p "$RUNNER_TEMP/ink-package/components" archive
-          cp README.md LICENSE catalog.json "$RUNNER_TEMP/ink-package/"
-          cp components/pressure-type.js components/snap-clack.js components/sweep-type.js components/beat-stack.js "$RUNNER_TEMP/ink-package/components/"
-          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package.json","utf8"));p.private=false;p.repository={type:"git",url:"git+https://github.com/brajesh31-dev/ink-impact-ui.git"};p.publishConfig={registry:"https://npm.pkg.github.com",access:"public"};delete p.scripts;fs.writeFileSync(process.env.RUNNER_TEMP+"/ink-package/package.json",JSON.stringify(p,null,2)+"\n")'
-          (cd "$RUNNER_TEMP/ink-package" && npm pack --offline --ignore-scripts --cache "$RUNNER_TEMP/ink-npm-cache" --pack-destination "$GITHUB_WORKSPACE/archive")
-          tar -tzf archive/brajesh31-dev-ink-impact-ui-0.1.0.tgz | sort > archive/actual-paths.txt
-          printf '%s\n' package/LICENSE package/README.md package/catalog.json package/components/beat-stack.js package/components/pressure-type.js package/components/snap-clack.js package/components/sweep-type.js package/package.json | sort > archive/allowed-paths.txt
-          diff -u archive/allowed-paths.txt archive/actual-paths.txt
-          tar -xOf archive/brajesh31-dev-ink-impact-ui-0.1.0.tgz package/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const p=JSON.parse(s);if(p.name!=="@brajesh31-dev/ink-impact-ui"||p.private!==false||p.publishConfig.registry!=="https://npm.pkg.github.com"||p.dependencies||p.scripts)process.exit(1)})'
-          sha256sum archive/*.tgz > archive/SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: ink-impact-code-only
-          path: |
-            archive/*.tgz
-            archive/SHA256SUMS
-          if-no-files-found: error
+          node tests/static.mjs
+          node -e 'const s=require("./catalog.json").components.map(c=>c.slug);if(s.length!==14||new Set(s).size!==14||s.some(c=>!/^[a-z0-9-]+$/.test(c)))throw Error("Unexpected roster");console.log("slugs="+JSON.stringify(["umbrella",...s]))' >> "$GITHUB_OUTPUT"
   publish:
-    needs: gate
+    needs: inventory
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        slug: ${{ fromJSON(needs.inventory.outputs.slugs) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: write
       packages: write
+    env:
+      SLUG: ${{ matrix.slug }}
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          name: ink-impact-code-only
-          path: archive
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          node tools/prepare-preview.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/previews" brajesh31-dev github "$GITHUB_SHA" "$SLUG"
+          dir="$RUNNER_TEMP/previews/$SLUG"
+          archive="$(node -p 'require(process.argv[1]).archive' "$dir/evidence.json")"
+          (cd "$dir"; sha256sum -c sha256.txt)
+          echo "ARCHIVE=$dir/$archive" >> "$GITHUB_ENV"
+          echo "EVIDENCE=$dir/evidence.json" >> "$GITHUB_ENV"
+          echo "CHECKSUM=$dir/sha256.txt" >> "$GITHUB_ENV"
       - name: Publish to GitHub Packages only
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum -c archive/SHA256SUMS
-          printf '%s\n' '@brajesh31-dev:registry=https://npm.pkg.github.com' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/ink-npmrc"
-          npm publish archive/brajesh31-dev-ink-impact-ui-0.1.0.tgz --ignore-scripts --userconfig "$RUNNER_TEMP/ink-npmrc" --registry=https://npm.pkg.github.com --access public
-      - name: Publish versioned preview release and exact archive
+          set -euo pipefail
+          printf '%s\n' '@brajesh31-dev:registry=https://npm.pkg.github.com' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/github.npmrc"
+          npm --userconfig "$RUNNER_TEMP/github.npmrc" publish "$ARCHIVE" --registry=https://npm.pkg.github.com --access public --ignore-scripts --tag preview
+      - name: Create exact-source named GitHub prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 archive/brajesh31-dev-ink-impact-ui-0.1.0.tgz archive/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Ink Impact UI 0.1.0 — Four-control preview' --notes 'Four original, individually tested, dependency-free controls. This preview is 4 of the planned 135 controls, not a finished catalog. Package contains original JavaScript, authored inline CSS/HTML and code documentation only.' --prerelease
+          set -euo pipefail
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$SLUG" = umbrella ]; then
+            tag="v$version"; title="Ink Impact UI v$version — Umbrella Preview"
+          else
+            tag="$SLUG-v$version"
+            name="$(node -p 'require("./catalog.json").components.find(c=>c.slug===process.env.SLUG).name')"
+            title="$name — Ink Impact UI v$version (Component Preview)"
+          fi
+          gh release create "$tag" "$ARCHIVE" "$EVIDENCE" "$CHECKSUM" --target "$GITHUB_SHA" --prerelease --title "$title" --notes "Independent original native kinetic-lettering control software and declarations, MIT, exact source and archive evidence. No separate gallery media, external runtime dependencies or public npm submission. Existing 14-control preview; the 135-control roadmap remains separate."
