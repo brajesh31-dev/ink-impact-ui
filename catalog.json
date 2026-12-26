@@ -6,73 +6,97 @@
       "name": "Pressure Type",
       "slug": "pressure-type",
       "tag": "ii-pressure-type",
-      "kind": "range"
+      "kind": "range",
+      "demo": "examples/pressure-type.html",
+      "types": "types/pressure-type.d.ts"
     },
     {
       "name": "Snap Clack",
       "slug": "snap-clack",
       "tag": "ii-snap-clack",
-      "kind": "switch"
+      "kind": "switch",
+      "demo": "examples/snap-clack.html",
+      "types": "types/snap-clack.d.ts"
     },
     {
       "name": "Sweep Type",
       "slug": "sweep-type",
       "tag": "ii-sweep-type",
-      "kind": "selection"
+      "kind": "selection",
+      "demo": "examples/sweep-type.html",
+      "types": "types/sweep-type.d.ts"
     },
     {
       "name": "Beat Stack",
       "slug": "beat-stack",
       "tag": "ii-beat-stack",
-      "kind": "stepper"
+      "kind": "stepper",
+      "demo": "examples/beat-stack.html",
+      "types": "types/beat-stack.d.ts"
     },
     {
       "name": "Stamp Confirm",
       "slug": "stamp-confirm",
       "tag": "ii-stamp-confirm",
-      "kind": "hold-confirmation"
+      "kind": "hold-confirmation",
+      "demo": "examples/stamp-confirm.html",
+      "types": "types/stamp-confirm.d.ts"
     },
     {
       "name": "Imprint Pick",
       "slug": "imprint-pick",
       "tag": "ii-imprint-pick",
-      "kind": "multi-select"
+      "kind": "multi-select",
+      "demo": "examples/imprint-pick.html",
+      "types": "types/imprint-pick.d.ts"
     },
     {
       "name": "Panel Order",
       "slug": "panel-order",
       "tag": "ii-panel-order",
-      "kind": "reordering"
+      "kind": "reordering",
+      "demo": "examples/panel-order.html",
+      "types": "types/panel-order.d.ts"
     },
     {
       "name": "Ink Typewriter",
       "slug": "ink-typewriter",
       "tag": "ii-ink-typewriter",
-      "kind": "validated-text"
+      "kind": "validated-text",
+      "demo": "examples/ink-typewriter.html",
+      "types": "types/ink-typewriter.d.ts"
     },
     {
       "name": "Ink Window",
       "slug": "ink-window",
       "tag": "ii-ink-window",
-      "kind": "dual-range"
+      "kind": "dual-range",
+      "demo": "examples/ink-window.html",
+      "types": "types/ink-window.d.ts"
     },
     {
       "name": "Ink Fold",
       "slug": "ink-fold",
       "tag": "ii-ink-fold",
-      "kind": "disclosure"
+      "kind": "disclosure",
+      "demo": "examples/ink-fold.html",
+      "types": "types/ink-fold.d.ts"
     },
     {
       "name": "Ink Pagination",
       "slug": "ink-pagination",
       "tag": "ii-ink-pagination",
-      "kind": "pagination"
+      "kind": "pagination",
+      "demo": "examples/ink-pagination.html",
+      "types": "types/ink-pagination.d.ts"
     },
     {
       "name": "Ink Rating",
       "slug": "ink-rating",
       "tag": "ii-ink-rating",
-      "kind": "fractional-rating"
+      "kind": "fractional-rating",
+      "demo": "examples/ink-rating.html",
+      "types": "types/ink-rating.d.ts"
     }
   ]
 }
