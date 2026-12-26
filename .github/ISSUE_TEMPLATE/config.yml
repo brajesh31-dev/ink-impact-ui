@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security policy (read before reporting a vulnerability)
+    url: https://github.com/brajesh31-dev/ink-impact-ui/blob/main/SECURITY.md
+    about: Use appropriate private reporting for sensitive vulnerabilities.
+  - name: Support and integration guidance
+    url: https://github.com/brajesh31-dev/ink-impact-ui/blob/main/SUPPORT.md
+    about: Find actual developer examples and troubleshooting guidance.
