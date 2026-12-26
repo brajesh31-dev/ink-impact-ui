@@ -21,7 +21,24 @@ Dependency-free manga-style controls whose **lettering is the mechanism**. Twelv
 | Ink Pagination | page navigation and numeric jump | FWIP traverses the selected book position | [JS](components/ink-pagination.js) |
 | Ink Rating | half-step committed rating with preview | KIRA moves and mask geometry fills true star fractions | [JS](components/ink-rating.js) |
 
-One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
+One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each also has an optional individual standalone example, usage guide and TypeScript declaration; none is required at runtime. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
+
+## Standalone gallery routes
+
+Each standalone route imports only its own JavaScript module and lets you inspect actual form data.
+
+- [Pressure Type](https://brajesh31-dev.github.io/ink-impact-ui/examples/pressure-type.html) · [Types](types/pressure-type.d.ts) · [Module](components/pressure-type.js)
+- [Snap Clack](https://brajesh31-dev.github.io/ink-impact-ui/examples/snap-clack.html) · [Types](types/snap-clack.d.ts) · [Module](components/snap-clack.js)
+- [Sweep Type](https://brajesh31-dev.github.io/ink-impact-ui/examples/sweep-type.html) · [Types](types/sweep-type.d.ts) · [Module](components/sweep-type.js)
+- [Beat Stack](https://brajesh31-dev.github.io/ink-impact-ui/examples/beat-stack.html) · [Types](types/beat-stack.d.ts) · [Module](components/beat-stack.js)
+- [Stamp Confirm](https://brajesh31-dev.github.io/ink-impact-ui/examples/stamp-confirm.html) · [Types](types/stamp-confirm.d.ts) · [Module](components/stamp-confirm.js)
+- [Imprint Pick](https://brajesh31-dev.github.io/ink-impact-ui/examples/imprint-pick.html) · [Types](types/imprint-pick.d.ts) · [Module](components/imprint-pick.js)
+- [Panel Order](https://brajesh31-dev.github.io/ink-impact-ui/examples/panel-order.html) · [Types](types/panel-order.d.ts) · [Module](components/panel-order.js)
+- [Ink Typewriter](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-typewriter.html) · [Types](types/ink-typewriter.d.ts) · [Module](components/ink-typewriter.js)
+- [Ink Window](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-window.html) · [Types](types/ink-window.d.ts) · [Module](components/ink-window.js)
+- [Ink Fold](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-fold.html) · [Types](types/ink-fold.d.ts) · [Module](components/ink-fold.js)
+- [Ink Pagination](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-pagination.html) · [Types](types/ink-pagination.d.ts) · [Module](components/ink-pagination.js)
+- [Ink Rating](https://brajesh31-dev.github.io/ink-impact-ui/examples/ink-rating.html) · [Types](types/ink-rating.d.ts) · [Module](components/ink-rating.js)
 
 ## Getting started
 
@@ -90,7 +107,7 @@ npm test
 python3 -m http.server 8080
 ```
 
-The static test uses only Node built-ins; the browser test suite uses Playwright as a **test-only** tool, not a component runtime dependency. The GitHub Actions workflow installs a pinned browser test toolchain and verifies desktop and mobile interaction before publishing the Pages artifact.
+The static test uses only Node built-ins; the hosted browser and declaration suites use pinned Playwright and TypeScript as **test-only** tools, not component runtime dependencies. The type consumer fixture covers positive and negative compile cases against the package exports. The GitHub Actions workflow installs a pinned browser test toolchain and verifies desktop and mobile interaction before publishing the Pages artifact.
 
 ## Roadmap
 
