@@ -36,7 +36,7 @@ The first six nodes are ordinary offline validation and do not publish anything.
 
 All entries below use version `0.1.0`; the personal npm scope is `@brajesh31`, the existing organizational npm and GitHub Packages scope is `@brajesh31-dev`. Actual npm submission is deferred. GitHub availability must be checked on the real package and release pages, never inferred from a prepared archive.
 
-| Control | Standalone package suffix | Umbrella subpath | Proposed release tag |
+| Control | Standalone package suffix | Umbrella subpath | Release tag |
 |---|---|---|---|
 | All 14 | ink-impact-ui | per control | v0.1.0 |
 | Pressure Type | ink-impact-pressure-type | ./pressure-type | pressure-type-v0.1.0 |
@@ -89,7 +89,7 @@ The [staging-ready workflow](../.github/workflows/npm-staging-ready.yml) runs wi
 
 ## GitHub Packages and releases
 
-GitHub publication remains separate from archive preparation. The existing [release workflow](../.github/workflows/preview-release.yml) was designed around the original four-control preview and must not be run for the current collection until it is corrected, independently validated, and explicitly authorized. The proposed release is one umbrella and fourteen individually named original-code packages and prereleases with exact source and checksum evidence. No publication is implied by local or hosted package preparation.
+GitHub publication is separate from npm staging. The updated [release workflow](../.github/workflows/preview-release.yml) verifies the exact main commit against successful Pages and archive checks, then publishes one umbrella and fourteen individually named original-code packages and prereleases. All 15 v0.1.0 GitHub Packages and prereleases have been verified at source `02ea90035e077fc1807ead1eb786ca28f2adda85`. Each named release has the exact archive, evidence and checksum attached. No public npm submission was performed.
 
 Consumers using GitHub Packages can configure their own local scope:
 
@@ -116,10 +116,10 @@ See [official npm staged publishing documentation](https://docs.npmjs.com/staged
 
 ## Source CDN
 
-A registry is optional: use a locally copied single runtime or exact source from an immutable GitHub commit. Example (replace SHA with the verified release commit):
+A registry is optional: use a locally copied single runtime or exact source from an immutable GitHub commit. Example pinned to the verified release source:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/brajesh31-dev/ink-impact-ui@EXACT_SHA/components/pressure-type.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/brajesh31-dev/ink-impact-ui@02ea90035e077fc1807ead1eb786ca28f2adda85/components/pressure-type.js"></script>
 <ii-pressure-type name="pressure"></ii-pressure-type>
 ```
 
