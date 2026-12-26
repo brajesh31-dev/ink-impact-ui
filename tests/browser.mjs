@@ -45,12 +45,12 @@ try{
  }
  for(const [slug,tag,property,value] of [['pressure-type','ii-pressure-type','value',30],['snap-clack','ii-snap-clack','checked',true],['sweep-type','ii-sweep-type','value','left'],['beat-stack','ii-beat-stack','value',4],['stamp-confirm','ii-stamp-confirm','confirmed',true],['imprint-pick','ii-imprint-pick','value',['tock']],['panel-order','ii-panel-order','value',['pow','bap','zing']],['ink-typewriter','ii-ink-typewriter','value','standalone'],['ink-window','ii-ink-window','value',[10,90]],['ink-fold','ii-ink-fold','open',true],['ink-pagination','ii-ink-pagination','value',6],['ink-rating','ii-ink-rating','value',3.5]]){
    const p=await browser.newPage();const urls=[],errors=[];p.on('request',r=>urls.push(r.url()));p.on('pageerror',e=>errors.push(e.message));
-   await p.route('http://127.0.0.1:8779/isolation',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><script type="module" src="/components/'+slug+'.js"></script><'+tag+'></'+tag+'>'}));
-   await p.goto('http://127.0.0.1:8779/isolation');await p.waitForFunction(t=>!!customElements.get(t),tag);
+   await p.goto('http://127.0.0.1:8779/examples/'+slug+'.html');await p.waitForFunction(t=>!!customElements.get(t),tag);
    const host=p.locator(tag);
    await host.evaluate((el,x)=>el[x.property]=x.value,{property,value});
    assert.deepEqual(await host.evaluate((el,prop)=>el[prop],property),value);
-   assert.ok(urls.every(u=>u.endsWith('isolation')||u.endsWith('/components/'+slug+'.js')||u.endsWith('/favicon.ico')));
-   assert.deepEqual(errors,[]);await p.close();console.log('PASS isolated single module '+slug);
+   await p.getByRole('button',{name:'READ FORM DATA'}).click();const read=JSON.parse(await p.locator('#result').textContent()),actual=await p.locator('#example').evaluate(f=>[...new FormData(f)]);assert.deepEqual(read,actual);assert.ok(read.length>0);
+   assert.ok(urls.every(u=>u.endsWith('/examples/'+slug+'.html')||u.endsWith('/components/'+slug+'.js')||u.endsWith('/favicon.ico')));
+   assert.deepEqual(errors,[]);await p.close();console.log('PASS actual standalone example + single module + form data '+slug);
  }
 }finally{await browser?.close();server.kill()}
