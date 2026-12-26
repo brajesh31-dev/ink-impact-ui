@@ -11,7 +11,9 @@
     "./sweep-type": "./components/sweep-type.js",
     "./beat-stack": "./components/beat-stack.js",
     "./stamp-confirm": "./components/stamp-confirm.js",
-    "./imprint-pick": "./components/imprint-pick.js"
+    "./imprint-pick": "./components/imprint-pick.js",
+    "./panel-order": "./components/panel-order.js",
+    "./ink-typewriter": "./components/ink-typewriter.js"
   },
   "files": [
     "components/",
