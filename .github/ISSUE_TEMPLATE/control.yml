@@ -1,26 +1,50 @@
-name: Control proposal or defect
-description: Report a functional control issue, or propose a distinct control.
+name: Original control proposal
+description: Propose a distinct, genuinely functional native control.
+title: "Control: "
 body:
   - type: input
     id: name
     attributes:
-      label: Control name
+      label: Proposed control name
+      placeholder: A distinct, original native operation
     validations:
       required: true
   - type: textarea
-    id: action
+    id: actual_operation
     attributes:
-      label: Actual operation and expected behavior
+      label: Actual application operation
+      description: Explain what real value or state changes and why this is not a cosmetic variant of an existing control.
     validations:
       required: true
   - type: textarea
-    id: evidence
+    id: contract
     attributes:
-      label: Reproduction, browser and interaction evidence
+      label: Input, state and form/API contract
+      description: Public properties, defaults, bounds, normalization, form encoding and committed events.
+    validations:
+      required: true
+  - type: textarea
+    id: choreography
+    attributes:
+      label: Original lettering and interaction choreography
+      description: How original vector/ink geometry expresses actual state, including keyboard, pointer and reduced motion.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Standalone example and verification plan
+      description: Distinct behavior assertions, actual form/reset/disabled operation and responsive checks.
+    validations:
+      required: true
   - type: checkboxes
     id: requirements
     attributes:
-      label: Requirements
+      label: Functional and provenance requirements
       options:
-        - label: No third-party runtime dependencies or borrowed artwork.
-        - label: Impact lettering corresponds to actual value/state and has native keyboard semantics.
+        - label: One standalone runtime file; no external runtime dependencies, fonts, art or audio.
+          required: true
+        - label: Original visual material and meaningful native input/state, not a decorative copy.
+          required: true
+        - label: Independent example, detailed guide, optional type contract and actual tests.
+          required: true
