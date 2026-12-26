@@ -1,0 +1,27 @@
+/** Ink Impact UI · Ink Fold — MIT original software. */
+export class InkFold extends HTMLElement{
+ static formAssociated=true;static observedAttributes=['open','disabled'];#internals;#r;#open=false;#formDisabled=false;
+ constructor(){super();this.#internals=this.attachInternals();this.#r=this.attachShadow({mode:'open'});this.#r.innerHTML=`<style>
+ :host{display:block;max-width:510px;min-width:0;container-type:inline-size;color:#231b12;font:14px system-ui;--ink:#211810;--paper:#efdeb5;--red:#b93726}
+ *{box-sizing:border-box}.folio{padding:11px 10px;border:2px solid var(--ink);background:repeating-linear-gradient(90deg,#39271010 0 1px,transparent 1px 5px),var(--paper);box-shadow:4px 4px var(--ink)}
+ .head{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:0 3px 10px;font:800 10px monospace;letter-spacing:.12em}.head output{color:#9a2b20}
+ .lid{position:relative;cursor:pointer;width:100%;border:2px solid var(--ink);background:repeating-linear-gradient(155deg,#2118102d 0 2px,transparent 2px 11px),#d7b979;padding:0;height:clamp(93px,33cqi,148px);display:block;overflow:hidden;isolation:isolate;box-shadow:2px 3px var(--ink)}
+ .lid:before{content:"";position:absolute;inset:2% -3% 8%;background:#ad3325;clip-path:polygon(0 44%,22% 27%,7% 3%,33% 21%,49% 0,58% 23%,85% 4%,80% 31%,100% 54%,77% 58%,93% 91%,61% 73%,45% 100%,36% 69%,8% 93%,19% 65%);transform:scale(.75,.7) rotate(-10deg);opacity:.45;transition:transform .3s,opacity .3s;z-index:-1}
+ .lid[data-open=true]:before{transform:scale(1.12) rotate(5deg);opacity:.9}
+ .hinge{position:absolute;width:100%;height:8px;left:0;bottom:0;background:repeating-linear-gradient(90deg,#211810 0 6px,#b28346 6px 12px);z-index:4}
+ .glyph{position:absolute;inset:8% 10% 6%;height:86%;width:80%;transform-origin:center bottom;transform:perspective(250px) rotateX(-47deg) rotate(-8deg) scale(.92);transition:transform .35s cubic-bezier(.17,.9,.3,1.17);filter:drop-shadow(3px 4px var(--ink))}
+ .lid[data-open=true] .glyph{transform:perspective(250px) rotateX(0) rotate(-3deg) scale(1.03)}
+ .glyph path{fill:#f8d772;stroke:#211810;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+ .lid:focus-visible{outline:3px dashed var(--red);outline-offset:3px}.lid:disabled{opacity:.48;cursor:not-allowed}
+ .drawer{display:grid;grid-template-rows:1fr;opacity:1;transform-origin:top;transition:grid-template-rows .3s ease,opacity .2s ease;margin:0 5px;border:2px solid var(--ink);border-top:0;background:#fcf1d2;box-shadow:2px 2px var(--ink)}
+ .drawer[data-open=false]{grid-template-rows:0fr;opacity:0;border-bottom:0;visibility:hidden}.drawer>div{min-height:0;overflow:hidden}.drawer .inside{padding:12px 10px;border-top:1px dashed #a77a45;font:14px/1.5 system-ui}.fallback{margin:0;color:#46341f}
+ .footer{margin:10px 3px 1px;display:flex;justify-content:space-between;gap:6px;font:800 10px monospace}
+ @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+ </style><section class="folio"><div class="head"><span>INK FOLD / 10</span><output>CLOSED</output></div><button type="button" class="lid" aria-controls="drawer" aria-expanded="false" aria-label="Open ink panel" data-open="false"><svg class="glyph" viewBox="0 0 250 80" aria-hidden="true"><path d="M3 8 24 2 21 30 45 0 63 11 43 42 61 67 43 78 22 50 17 72 0 79Z"/><path fill-rule="evenodd" d="M70 8 105 1 119 15 115 35 103 40 119 67 100 79 85 51 82 73 65 79ZM85 18 84 31 102 27 103 16Z"/><path fill-rule="evenodd" d="M129 8 164 1 178 15 174 35 162 40 178 67 159 79 144 51 141 73 124 79ZM144 18 143 31 161 27 162 16Z"/><path d="M187 8 208 2 205 31 228 0 247 11 227 42 247 67 228 79 207 50 202 72 184 79Z"/></svg><span class="hinge"></span></button><section class="drawer" id="drawer" data-open="false" inert><div><div class="inside"><slot><p class="fallback">The original KRRK ink hinge reveals this actual content region. Add your own content with normal slotted HTML.</p></slot></div></div></section><div class="footer"><span>THE WORD IS THE HINGE</span><span>DISCLOSURE</span></div></section>`;this.#r.querySelector('button').addEventListener('click',()=>{if(this.#blocked())return;this.open=!this.open;for(const type of ['input','change'])this.dispatchEvent(new CustomEvent(type,{bubbles:true,composed:true,detail:{open:this.open}}))})}
+ connectedCallback(){this.#paint()}attributeChangedCallback(n,o,v){if(n==='open')this.open=v!==null;else this.#paint()}
+ get open(){return this.#open}set open(v){this.#open=!!v;this.#paint()}get value(){return this.#open?'open':'closed'}get disabled(){return this.hasAttribute('disabled')}set disabled(v){this.toggleAttribute('disabled',!!v)}
+ formDisabledCallback(v){this.#formDisabled=v;this.#paint()}formResetCallback(){this.open=this.hasAttribute('open')}formStateRestoreCallback(v){this.open=v==='open'}
+ #blocked(){return this.disabled||this.#formDisabled}
+ #paint(){if(!this.#r)return;const r=this.#r,b=r.querySelector('.lid'),d=r.querySelector('.drawer'),open=this.#open;b.disabled=this.#blocked();b.dataset.open=String(open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close ink panel':'Open ink panel');d.dataset.open=String(open);if(!open&&!b.disabled&&this.contains(document.activeElement)&&document.activeElement!==this)b.focus();d.inert=!open;r.querySelector('output').textContent=open?'OPEN':'CLOSED';this.#internals.setFormValue(this.value)}
+}
+if(!customElements.get('ii-ink-fold'))customElements.define('ii-ink-fold',InkFold);
