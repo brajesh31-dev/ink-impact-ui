@@ -1,6 +1,6 @@
 # Ink Impact UI
 
-Dependency-free manga-style controls whose **lettering is the mechanism**. Four independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
+Dependency-free manga-style controls whose **lettering is the mechanism**. Six independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
 
 [Live interactive gallery](https://brajesh31-dev.github.io/ink-impact-ui/) · [Catalog](catalog.json) · [Design notes](docs/design.md) · [Security](SECURITY.md)
 
@@ -12,6 +12,8 @@ Dependency-free manga-style controls whose **lettering is the mechanism**. Four 
 | Snap Clack | Boolean switch | CLACK! itself swings into the latch | [JS](components/snap-clack.js) |
 | Sweep Type | Three-way selection | SWISH! moves to the chosen column | [JS](components/sweep-type.js) |
 | Beat Stack | 0–5 stepper | Each THOOM! is one counted unit | [JS](components/beat-stack.js) |
+| Stamp Confirm | timed confirmation | THUD hand lettering fills as the actual hold progresses | [JS](components/stamp-confirm.js) |
+| Imprint Pick | multi-select checkboxes | TIK/TAK/TOK ink impressions stamp down independently | [JS](components/imprint-pick.js) |
 
 One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
 
@@ -35,6 +37,8 @@ The component works without its gallery or sibling modules. A form can read the 
 - [Snap Clack](docs/snap-clack.md): `checked`, switch, serialized on/off state.
 - [Sweep Type](docs/sweep-type.md): `value` of left, center or right, native radios.
 - [Beat Stack](docs/beat-stack.md): bounded integer `value`, native pushbuttons.
+- [Stamp Confirm](docs/stamp-confirm.md): `confirmed`, bounded hold `duration`, cancel and clear.
+- [Imprint Pick](docs/imprint-pick.md): multiple independent selections, repeated FormData values.
 
 ## Inclusion and accessibility
 
