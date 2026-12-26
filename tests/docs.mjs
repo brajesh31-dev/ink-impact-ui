@@ -28,14 +28,20 @@ function cleanMarkdown(text) {
       return false;
     }
     return fence === null;
-  }).join('\n').replace(/<!--[^]*?-->/g, '');
+  }).join('\n').split(/<!--[^]*?-->/g).join('\n');
 }
 function slugify(text) {
-  return text.toLowerCase().trim()
-    .replace(/<[^>]+>/g, '')
+  // This is an offline Markdown heading projection, never an HTML sanitizer.
+  // A separator prevents adjacent fragments from forming a new markup token.
+  return text.split(/<[^>]+>/g).join(' ').toLowerCase().trim()
     .replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, '')
     .replace(/\s+/g, '-');
 }
+// Regression cases: stripping markup must not glue separated fragments back
+// into a comment opener or tag. Ordinary heading anchors remain unchanged.
+assert.equal(cleanMarkdown('<!<!-- comment -->-- sample'), '<!\n-- sample');
+assert.equal(slugify('<code>Inline title</code>'), 'inline-title');
+assert.equal(slugify('first<em></em>second'), 'first-second');
 function headingAnchors(file) {
   const counts = new Map();
   const anchors = new Set();
