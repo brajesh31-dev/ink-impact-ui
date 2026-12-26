@@ -49,6 +49,18 @@
       "slug": "ink-typewriter",
       "tag": "ii-ink-typewriter",
       "kind": "validated-text"
+    },
+    {
+      "name": "Ink Window",
+      "slug": "ink-window",
+      "tag": "ii-ink-window",
+      "kind": "dual-range"
+    },
+    {
+      "name": "Ink Fold",
+      "slug": "ink-fold",
+      "tag": "ii-ink-fold",
+      "kind": "disclosure"
     }
   ]
 }
