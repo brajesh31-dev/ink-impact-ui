@@ -101,7 +101,7 @@ Follow the registry's normal authentication process if required; never put a tok
 
 ## Prepared npm submissions, deferred
 
-The maintainer has asked to prepare both npm scopes in the repository while actual submissions are deferred. **30 npm archives (15 per scope) are planned. Prepared does not mean staged, released or publicly installable.** Do not automatically submit packages on a push, via a CI token or a release job.
+The maintainer has asked to prepare both npm scopes in the repository while actual submissions are deferred. **30 npm archives (15 per scope) passed independent offline verification and are prepared. None were submitted.** Prepared does not mean staged, released or publicly installable. See [the permanent staging inventory](STAGING-INVENTORY.md) for the exact source SHA, toolchain and archive checksums. Do not automatically submit packages on a push, via a CI token or a release job.
 
 When the owner expressly asks to resume staging, check the account's actual reservations and existing version/stage records. Use the official npm staged workflow:
 
