@@ -19,8 +19,10 @@ jobs:
       - run: node tests/static.mjs
       - name: Install pinned browser test runtime
         run: |
-          npm install --prefix "$RUNNER_TEMP/ink-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0
+          npm install --prefix "$RUNNER_TEMP/ink-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0 typescript@5.9.3
           "$RUNNER_TEMP/ink-browser/node_modules/.bin/playwright" install --only-shell chromium
+      - name: Verify optional TypeScript consumer declarations
+        run: "$RUNNER_TEMP/ink-browser/node_modules/.bin/tsc --strict --noEmit --module NodeNext --moduleResolution NodeNext --lib ES2022,DOM tests/types.ts"
       - name: Verify actual native interactions
         run: |
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/ink-browser/node_modules/playwright"
@@ -29,7 +31,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html robots.txt sitemap.xml README.md LICENSE catalog.json _site/
-          cp -r components docs _site/
+          cp -r components docs types examples _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
