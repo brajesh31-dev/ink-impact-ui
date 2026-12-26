@@ -1,6 +1,6 @@
 # Ink Impact UI
 
-Dependency-free manga-style controls whose **lettering is the mechanism**. Ten independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
+Dependency-free manga-style controls whose **lettering is the mechanism**. Twelve independently functioning native custom elements establish this collection's first issue. The persisted expansion target is 135 distinct controls.
 
 [Live interactive gallery](https://brajesh31-dev.github.io/ink-impact-ui/) · [Catalog](catalog.json) · [Design notes](docs/design.md) · [Security](SECURITY.md)
 
@@ -18,6 +18,8 @@ Dependency-free manga-style controls whose **lettering is the mechanism**. Ten i
 | Ink Typewriter | bounded validated text | TAK! carriage tracks real cursor while the ink meter follows text length | [JS](components/ink-typewriter.js) |
 | Ink Window | dual interval range | ZZIP glyph art stretches between constrained lower/upper bounds | [JS](components/ink-window.js) |
 | Ink Fold | disclosure panel | KRRK hinge lettering unfolds actual slotted content | [JS](components/ink-fold.js) |
+| Ink Pagination | page navigation and numeric jump | FWIP traverses the selected book position | [JS](components/ink-pagination.js) |
+| Ink Rating | half-step committed rating with preview | KIRA moves and mask geometry fills true star fractions | [JS](components/ink-rating.js) |
 
 One file per control: no imported artwork, fonts, frameworks, sound, or libraries. Each is a native form-associated custom element. The original type, shapes, ink texture and choreography are CSS and HTML, not illustrations copied from any manga or anime.
 
@@ -56,9 +58,11 @@ import '@brajesh31-dev/ink-impact-ui/panel-order';
 import '@brajesh31-dev/ink-impact-ui/ink-typewriter';
 import '@brajesh31-dev/ink-impact-ui/ink-window';
 import '@brajesh31-dev/ink-impact-ui/ink-fold';
+import '@brajesh31-dev/ink-impact-ui/ink-pagination';
+import '@brajesh31-dev/ink-impact-ui/ink-rating';
 ```
 
-Each entry is standalone; importing all ten is shown only for reference. No package has been claimed as publicly published yet.
+Each entry is standalone; importing all twelve is shown only for reference. No package has been claimed as publicly published yet.
 
 ## APIs
 
@@ -72,6 +76,8 @@ Each entry is standalone; importing all ten is shown only for reference. No pack
 - [Ink Typewriter](docs/ink-typewriter.md): editable validated text, actual cursor and character count.
 - [Ink Window](docs/ink-window.md): true dual range, constrained bounds.
 - [Ink Fold](docs/ink-fold.md): native disclosure, actual inert/open content.
+- [Ink Pagination](docs/ink-pagination.md): first/previous/next/last, numeric jump, page event.
+- [Ink Rating](docs/ink-rating.md): fractional rating, non-committing hover preview and native slider.
 
 ## Inclusion and accessibility
 
