@@ -61,6 +61,18 @@
       "slug": "ink-fold",
       "tag": "ii-ink-fold",
       "kind": "disclosure"
+    },
+    {
+      "name": "Ink Pagination",
+      "slug": "ink-pagination",
+      "tag": "ii-ink-pagination",
+      "kind": "pagination"
+    },
+    {
+      "name": "Ink Rating",
+      "slug": "ink-rating",
+      "tag": "ii-ink-rating",
+      "kind": "fractional-rating"
     }
   ]
 }
